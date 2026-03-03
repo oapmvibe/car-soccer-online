@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Car Soccer Online</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="hud">
+    <div class="topbar">
+      <div id="score">0 - 0</div>
+      <div id="time">05:00</div>
+    </div>
+    <div id="banner" class="banner">Choose a mode to start</div>
+  </div>
+
+  <div id="menu" class="menu">
+    <div class="card">
+      <h1>Car Soccer</h1>
+      <p>Wide-screen car soccer. 5 minutes + overtime (first goal wins).</p>
+
+      <div class="modes">
+        <button data-mode="1">1v1</button>
+        <button data-mode="2">2v2</button>
+        <button data-mode="3">3v3</button>
+      </div>
+
+      <div class="row">
+        <label>Server</label>
+        <input id="serverUrl" placeholder="https://your-server.onrender.com" />
+        <button id="saveServer">Save</button>
+      </div>
+
+      <div class="small">Tip: On Netlify, set the server once and it will remember on this device (localStorage).</div>
+      <div id="status" class="status">Not connected</div>
+    </div>
+  </div>
+
+  <canvas id="game"></canvas>
+
+  <!-- Touch controls -->
+  <div id="touch" class="touch">
+    <div id="stick" class="stick">
+      <div id="stickKnob" class="stick-knob"></div>
+    </div>
+    <button id="boost" class="boost">BOOST</button>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
